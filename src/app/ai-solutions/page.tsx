@@ -13,7 +13,7 @@ import { site } from "@/content/site";
 import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Intake Assistant for Immigration Law Firms | Law Pro Digital",
+  title: "AI Intake Assistant for Law Firms | Law Pro Digital",
   description:
     "An AI intake assistant that replies on your website, WhatsApp and Messenger in under 60 seconds, in your clients' languages, qualifies the case, books consultations and records where every lead came from.",
   path: "/ai-solutions/",
