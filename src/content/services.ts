@@ -661,7 +661,7 @@ export const services: Service[] = [
   },
   {
     slug: "bankruptcy-law-firm-marketing",
-    navLabel: "Bankruptcy Law Firm Marketing",
+    navLabel: "Bankruptcy Marketing",
     metaTitle: "Bankruptcy Law Firm Marketing: More Chapter 7 & 13 Cases",
     metaDescription:
     "Bankruptcy law firm marketing that signs cases: Google Local Services Ads, local SEO, AI search and fast intake. One Maryland firm got 14 LSA leads at $132 each.",
@@ -744,7 +744,7 @@ export const services: Service[] = [
   },
   {
     slug: "personal-injury-lawyer-seo",
-    navLabel: "Personal Injury Lawyer SEO",
+    navLabel: "Injury Lawyer SEO",
     metaTitle: "Personal Injury Lawyer SEO: Rank on Google and Maps",
     metaDescription:
     "Personal injury lawyer SEO for car, truck and slip-and-fall cases: local SEO, Google Maps, answer-first pages and AI search, measured by signed cases.",
@@ -809,7 +809,7 @@ export const services: Service[] = [
   },
   {
     slug: "law-firm-lead-generation",
-    navLabel: "Law Firm Lead Generation",
+    navLabel: "Lead Generation",
     metaTitle: "Law Firm Lead Generation: Your Own Leads, Not Shared",
     metaDescription:
     "Law firm lead generation that sends leads only to your firm: Meta and Google Ads, Local Services Ads, SEO and AI intake, measured by cost per signed client.",
@@ -881,7 +881,7 @@ export const services: Service[] = [
   },
   {
     slug: "local-seo-for-law-firms",
-    navLabel: "Local SEO & Google Maps",
+    navLabel: "Local SEO",
     metaTitle: "Local SEO for Law Firms: Rank in the Google Map Pack",
     metaDescription:
     "Local SEO for law firms: Google Business Profile, map pack rankings, reviews and local pages. One firm’s profiles produced 1,053 calls in seven months.",
