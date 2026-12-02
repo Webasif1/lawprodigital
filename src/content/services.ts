@@ -87,6 +87,17 @@ export const services: Service[] = [
         items: ["Immigration Lawyers", "Bankruptcy Lawyers", "Personal Injury Lawyers", "Criminal Defense Lawyers", "Sexual Harassment Lawyers"],
         closing: "Strategies are customized for your specialty and your local market.",
       },
+      {
+        kind: "faq",
+        id: "faq",
+        heading: "Frequently asked questions",
+        items: [
+          { q: "What is law firm SEO?", a: "Law firm SEO is the work of getting your firm found on Google, Google Maps and AI tools like ChatGPT when people search for a lawyer. It covers your Google Business Profile, practice-area pages, technical fixes, content and reviews." },
+          { q: "Does SEO work for law firms?", a: "Yes, when it targets the cases you want and is measured by signed clients. For one US immigration firm, Google clicks rose 81% in about six months and organic website inquiries grew from 20 to 98 a month." },
+          { q: "How much does law firm SEO cost?", a: "Our Authority Builder plan is $2,500 a month and covers SEO, AI search, Google Business Profile, content and reviews. Multi-office firms and big-city markets may need a custom plan." },
+          { q: "How long does law firm SEO take?", a: "Map pack and long-tail gains often show within a few months; competitive city keywords take six to twelve months or more. In our case study, Google clicks rose 81% over about six months." },
+        ],
+      },
     ],
     relatedStories: [13, 12, 14],
   },
@@ -216,6 +227,7 @@ export const services: Service[] = [
         id: "faq",
         heading: "Frequently asked questions",
         items: [
+          { q: "Do Google Ads work for law firms?", a: "Yes, for people ready to hire right now, if every call is tracked and the budget follows signed cases instead of clicks. Google Local Services Ads also work well: for one bankruptcy firm, $1,855 produced 14 qualified leads at $132 each." },
           { q: "What makes your law firm PPC agency different?", a: "We specialize solely in law firm PPC services with deep legal industry knowledge and tested strategies built for attorneys’ needs." },
           { q: "Do you manage all types of lawyer PPC advertising?", a: "Yes! From Google Search Ads to Facebook and YouTube campaigns, we handle all major platforms for lawyers." },
           { q: "How quickly can I see results?", a: "Most firms see increased leads within days or weeks of campaign launch — PPC is fast!" },
@@ -385,6 +397,8 @@ export const services: Service[] = [
         id: "faq",
         heading: "Frequently asked questions",
         items: [
+          { q: "How do I get my law firm to show up in ChatGPT?", a: "Make your firm easy to verify and quote: answer-first service pages, the same name, address and services everywhere on the web, FAQ and Organization schema, and an active Google Business Profile. Then track ChatGPT referrals every month." },
+          { q: "How do I rank my law firm in Google’s AI Overviews?", a: "AI Overviews quote pages that already rank and answer the question clearly in the first lines. Write H2s as the questions clients ask, answer each in 40 to 60 words with a specific fact, and add FAQ schema." },
           {
             q: "What is AEO and GEO for law firms?",
             a: "Answer engine optimization (AEO) and generative engine optimization (GEO) make your firm’s content easy for AI tools like ChatGPT and Google’s AI Overviews to find, trust and quote. It builds on SEO, with more focus on direct answers, consistent firm details and structured data.",
@@ -492,6 +506,7 @@ export const services: Service[] = [
         id: "faq",
         heading: "Frequently asked questions",
         items: [
+          { q: "How much does a law firm website cost?", a: "It depends on the number of pages, practice areas and languages. A single-practice site costs far less than a multi-office, multilingual one. We give a fixed quote after a free call, and custom website design is included in our $5,000 Market Dominance plan." },
           { q: "What features should a high-quality lawyer website include?", a: "Clear attorney profiles, practice area pages, trust signals (awards, certifications), responsive design, fast load times, and SEO-friendly architecture." },
           { q: "How long does it take to develop a law firm website?", a: "Typically 6 to 8 weeks from initial consultation to launch, depending on complexity." },
           { q: "Can you redesign my existing website while maintaining SEO rankings?", a: "Yes. We follow best practices to ensure no loss of search engine equity during redesigns." },
@@ -643,6 +658,289 @@ export const services: Service[] = [
       text: "Partner with Law Pro Digital, the video marketing agency for law firms. Let us help you create powerful videos that engage clients and grow your practice.",
     },
     relatedStories: [15, 7, 1],
+  },
+  {
+    slug: "bankruptcy-law-firm-marketing",
+    navLabel: "Bankruptcy Law Firm Marketing",
+    metaTitle: "Bankruptcy Law Firm Marketing: More Chapter 7 & 13 Cases",
+    metaDescription:
+    "Bankruptcy law firm marketing that signs cases: Google Local Services Ads, local SEO, AI search and fast intake. One Maryland firm got 14 LSA leads at $132 each.",
+    eyebrow: "Bankruptcy Law Firm Marketing",
+    headline: { lead: "More", emphasis: "bankruptcy cases", tail: "from Google" },
+    intro:
+    "People facing debt search quietly, often at night, and they hire the firm that explains things clearly and answers first. We build the website, Google presence and intake that make your bankruptcy firm that firm.",
+    summary: "Google LSA, local SEO and intake for bankruptcy firms.",
+    sections: [
+      {
+        kind: "prose",
+        id: "answer",
+        eyebrow: "The short answer",
+        heading: "How do bankruptcy attorneys get more clients?",
+        paragraphs: [
+          "Bankruptcy attorneys get the most cases from Google: Local Services Ads at the top of the page, a strong Google Business Profile in the map pack, and clear pages that answer private questions about the house, the car and wage garnishment. Fast follow-up decides the rest.",
+          "For Chambers Law Firm, a bankruptcy firm in Annapolis, Maryland, we rebuilt the website, social media and Google Local Services Ads over six months. In one month, $1,855 in LSA spend produced 14 qualified leads at $132 each.",
+        ],
+      },
+      {
+        kind: "features",
+        id: "services",
+        eyebrow: "What’s included",
+        heading: "What we do for bankruptcy firms",
+        items: [
+          { title: "Google Local Services Ads", text: "Pay per lead, with the Google Screened badge above the regular ads. Our main channel for bankruptcy cases." },
+          { title: "Local SEO and Google Business Profile", text: "Your firm in the map pack for searches like “bankruptcy lawyer near me”, with posts, photos, reviews and Q&A." },
+          { title: "Answer-first practice pages", text: "Chapter 7, Chapter 13, wage garnishment, foreclosure and car repossession pages that answer the question in the first lines." },
+          { title: "AI search (AEO/GEO)", text: "Debt clients ask ChatGPT first. Clear, consistent pages and schema help AI tools name your firm." },
+          { title: "Website rebuild", text: "A fast, plain-English site with click-to-call and booking on every page." },
+          { title: "AI intake", text: "Every inquiry gets a reply in seconds, day or night, with the consultation booked into your calendar." },
+          { title: "Monthly scorecard", text: "Leads, booked consultations and signed cases, by channel, every month." },
+        ],
+      },
+      {
+        kind: "prose",
+        id: "why",
+        eyebrow: "Why it works",
+        heading: "Why bankruptcy clients choose the clearest firm",
+        paragraphs: [
+          "Bankruptcy search results are crowded with directories and large firms. A local firm with plain answers, real reviews and a fast reply can win the case even with a smaller budget.",
+          "Bankruptcy clients rarely want to talk first. They read, compare and ask AI tools at night. The firm whose page answers “Will I lose my house?” in the first two lines gets the call in the morning.",
+        ],
+        bullets: [
+          "Chapter 7 vs Chapter 13 explained in plain English",
+          "Costs and payment plans stated up front",
+          "Private questions answered: house, car, wages, credit",
+          "One-tap call, text and booking",
+        ],
+      },
+      {
+        kind: "process",
+        id: "process",
+        eyebrow: "How we work",
+        heading: "From free audit to signed cases",
+        steps: [
+          { title: "Free AI lead audit", text: "A video review of your Google ranking, map listing, LSA profile, website and after-hours response." },
+          { title: "Fix the foundations", text: "Website, Google Business Profile, LSA verification, tracking and intake." },
+          { title: "Launch and test", text: "Local Services Ads and answer-first pages go live; we test which case types sign best." },
+          { title: "Scale what signs", text: "Budget moves to the services and areas with the lowest cost per signed case." },
+        ],
+      },
+      {
+        kind: "faq",
+        id: "faq",
+        heading: "Frequently asked questions",
+        items: [
+          { q: "How do bankruptcy attorneys get clients?", a: "Mostly from Google: Local Services Ads, the map pack and clear practice pages, plus referrals. For one Maryland bankruptcy firm, Local Services Ads produced 14 qualified leads at $132 each in one month." },
+          { q: "Do Google Local Services Ads work for bankruptcy lawyers?", a: "They can. You pay per lead instead of per click, and your firm appears above the regular ads with the Google Screened badge. In our case study, $1,855 in LSA spend produced 14 qualified leads." },
+          { q: "How much does bankruptcy law firm marketing cost?", a: "Our plans start at $1,500 a month plus ad spend, and we build custom packages around your caseload and budget. We set the budget on the free call, based on how many new cases you can take on." },
+          { q: "Can you market both Chapter 7 and Chapter 13?", a: "Yes. We build separate pages and campaigns for each, because the people searching for them have different questions and budgets." },
+        ],
+      },
+    ],
+    closing: {
+      heading: "Want more bankruptcy cases next month?",
+      text: "Get a free AI lead audit: a short video review of your Google presence, LSA setup and follow-up, with the first changes we’d make.",
+    },
+    relatedStories: [17, 13, 14],
+  },
+  {
+    slug: "personal-injury-lawyer-seo",
+    navLabel: "Personal Injury Lawyer SEO",
+    metaTitle: "Personal Injury Lawyer SEO: Rank on Google and Maps",
+    metaDescription:
+    "Personal injury lawyer SEO for car, truck and slip-and-fall cases: local SEO, Google Maps, answer-first pages and AI search, measured by signed cases.",
+    eyebrow: "Personal Injury Lawyer SEO",
+    headline: { lead: "Injury cases from Google,", emphasis: "not billboards", tail: "" },
+    intro:
+    "Big injury firms buy TV and billboards. Smaller firms win on Google: the map pack near the office, case-type pages that answer real questions, and AI answers that name the firm.",
+    summary: "Rank for car, truck and injury searches near your office.",
+    sections: [
+      {
+        kind: "prose",
+        id: "answer",
+        eyebrow: "The short answer",
+        heading: "How does SEO help a personal injury firm?",
+        paragraphs: [
+          "Personal injury SEO puts your firm in front of people searching right after an accident: “car accident lawyer near me”, “truck accident attorney [city]”, “what to do after a crash”. It builds steady case flow that doesn’t stop when the ad budget runs out.",
+          "The same answer-first method grew a US law firm’s Google clicks 81% in about six months (3,770 to 6,810 a month) and doubled its visitors from ChatGPT.",
+        ],
+      },
+      {
+        kind: "features",
+        id: "services",
+        eyebrow: "What’s included",
+        heading: "What our personal injury SEO covers",
+        items: [
+          { title: "Google Maps and local SEO", text: "Your Google Business Profile ranked in the map pack for searches near your office, with reviews, posts and photos." },
+          { title: "Case-type pages", text: "Car, truck, motorcycle, pedestrian, slip-and-fall and wrongful death pages, each answering what victims ask." },
+          { title: "City and suburb pages", text: "Real local pages for the cities you serve, with local roads, hospitals and courts, never a template with the city swapped." },
+          { title: "AI search (AEO/GEO)", text: "Answer-first content and schema so ChatGPT and Google’s AI Overviews can name your firm." },
+          { title: "Technical SEO", text: "Fast, mobile-first pages that Google can crawl and index without problems." },
+          { title: "Reviews and reputation", text: "A steady review system, because reviews drive both map rankings and the decision to call." },
+          { title: "Reporting by signed case", text: "Rankings and traffic, plus the calls and cases they produced, every month." },
+        ],
+      },
+      {
+        kind: "prose",
+        id: "local",
+        eyebrow: "Where small firms win",
+        heading: "Win the suburbs before the big city",
+        paragraphs: [
+          "Ranking for “personal injury lawyer Houston” takes years. Ranking in the suburbs around your office often takes months, because Google favors the closest relevant firm in the map pack.",
+          "Start with the cities where you can win, build real local pages and reviews there, then expand.",
+        ],
+      },
+      {
+        kind: "faq",
+        id: "faq",
+        heading: "Frequently asked questions",
+        items: [
+          { q: "How long does SEO take for a personal injury firm?", a: "Expect early movement in the map pack within a few months and stronger organic rankings in six to twelve. In our case study, Google clicks rose 81% over about six months. Timelines depend on your competition and your site." },
+          { q: "How much does personal injury SEO cost?", a: "Our Authority Builder plan is $2,500 a month and covers SEO, AI search, Google Business Profile, content and reviews. Larger markets may need a custom plan." },
+          { q: "Is SEO better than Google Ads for injury lawyers?", a: "They do different jobs. Ads bring cases this month; SEO lowers your cost per case over time. Most firms we work with run both and move budget to whatever signs cheapest." },
+          { q: "Can you get my injury firm recommended by ChatGPT?", a: "No one can guarantee it, but clear answer-first pages, consistent firm details and schema make your firm easier for AI tools to find and quote. We track AI referrals every month." },
+        ],
+      },
+    ],
+    closing: {
+      heading: "Where does your firm rank today?",
+      text: "Get a free AI lead audit: a short video of how your firm shows up on Google, Maps and ChatGPT, and what we’d fix first.",
+    },
+    relatedStories: [12, 13, 14],
+  },
+  {
+    slug: "law-firm-lead-generation",
+    navLabel: "Law Firm Lead Generation",
+    metaTitle: "Law Firm Lead Generation: Your Own Leads, Not Shared",
+    metaDescription:
+    "Law firm lead generation that sends leads only to your firm: Meta and Google Ads, Local Services Ads, SEO and AI intake, measured by cost per signed client.",
+    eyebrow: "Law Firm Lead Generation",
+    headline: { lead: "Leads that come only to", emphasis: "your firm", tail: "" },
+    intro:
+    "Bought leads are often sold to several firms at once. We build your own lead flow from ads, Google and AI search, so every inquiry is yours and every dollar is measured to a signed client.",
+    summary: "Your own leads from ads, Google and AI search.",
+    sections: [
+      {
+        kind: "prose",
+        id: "answer",
+        eyebrow: "The short answer",
+        heading: "What is legal lead generation?",
+        paragraphs: [
+          "Legal lead generation is any system that brings people who need a lawyer to your firm: ads, search, referrals or a lead seller. The difference that matters is whether the lead is yours alone and whether it becomes a signed client.",
+          "For a multi-office immigration firm, 117 Meta campaigns produced 15,738 conversations and leads at $4.36 each, and the US offices signed about one client for every 21 conversations.",
+        ],
+      },
+      {
+        kind: "features",
+        id: "sources",
+        eyebrow: "Where the leads come from",
+        heading: "The lead sources we build for law firms",
+        items: [
+          { title: "Facebook and Instagram ads", text: "Messaging-first campaigns that open a conversation on Messenger or WhatsApp.", },
+          { title: "Google Ads", text: "Search ads for people ready to hire, with call tracking on every number." },
+          { title: "Google Local Services Ads", text: "Pay-per-lead ads at the very top of Google. 14 leads at $132 each for one bankruptcy firm." },
+          { title: "Google Maps", text: "A ranked Google Business Profile. One firm’s profiles produced 1,053 calls in seven months." },
+          { title: "SEO and AI search", text: "Free inquiries from Google and ChatGPT. One firm went from 20 to 98 organic website inquiries a month." },
+          { title: "AI intake", text: "Replies in seconds, day or night, so fewer leads go to the next firm." },
+        ],
+      },
+      {
+        kind: "prose",
+        id: "cost",
+        eyebrow: "Cost per lead vs cost per client",
+        heading: "The cheapest leads aren’t the cheapest clients",
+        paragraphs: [
+          "In one firm, the office with the most expensive ad conversations ($10.44 each) had the lowest ad spend per signed client ($56). An office with cheaper conversations ($7.01) cost $264 per client.",
+          "That’s why we report on signed clients, not leads. Budgeting by cost per lead would have moved money the wrong way.",
+        ],
+      },
+      {
+        kind: "tags",
+        id: "practices",
+        eyebrow: "Practice areas",
+        heading: "Lead generation by practice area",
+        items: ["Immigration leads", "Personal injury leads", "Bankruptcy leads", "Asylum and deportation defense", "EB-2 NIW and work visas", "Naturalization (N-400)"],
+        closing: "Each practice area gets its own campaigns, because each one signs at a different cost.",
+      },
+      {
+        kind: "faq",
+        id: "faq",
+        heading: "Frequently asked questions",
+        items: [
+          { q: "How do lawyers get leads?", a: "From five main sources: Google search and Maps, Local Services Ads, Facebook and Instagram ads, referrals, and paid lead sellers. Leads from your own campaigns come only to your firm; bought leads are often shared." },
+          { q: "Is buying leads legal for lawyers?", a: "In many states it is allowed with limits, but rules on paying for referrals differ by state bar. Check your state’s rules, or build your own lead flow so the question never comes up." },
+          { q: "What does a law firm lead cost?", a: "It depends on the practice area and channel. In one immigration firm’s 2026 Meta campaigns it ranged from $3.23 per contact for naturalization to $9.74 for I-485 green cards." },
+          { q: "How fast can you start sending leads?", a: "Paid campaigns can produce inquiries within days of launch. SEO and AI search take months but lower your cost per client over time." },
+        ],
+      },
+    ],
+    closing: {
+      heading: "Want leads only your firm receives?",
+      text: "Get a free AI lead audit: we review your current lead sources and show where your next signed clients can come from.",
+    },
+    relatedStories: [3, 2, 14],
+  },
+  {
+    slug: "local-seo-for-law-firms",
+    navLabel: "Local SEO & Google Maps",
+    metaTitle: "Local SEO for Law Firms: Rank in the Google Map Pack",
+    metaDescription:
+    "Local SEO for law firms: Google Business Profile, map pack rankings, reviews and local pages. One firm’s profiles produced 1,053 calls in seven months.",
+    eyebrow: "Local SEO for Law Firms",
+    headline: { lead: "More calls from", emphasis: "Google Maps", tail: "" },
+    intro:
+    "When someone searches for a lawyer near them, Google shows three firms on a map before any website. Local SEO puts your firm in those three spots.",
+    summary: "Rank in the map pack and get more calls.",
+    sections: [
+      {
+        kind: "prose",
+        id: "answer",
+        eyebrow: "The short answer",
+        heading: "How do law firms rank in the Google map pack?",
+        paragraphs: [
+          "Google ranks local results on three things: relevance (does your profile match the search), distance (how close you are to the searcher) and prominence (reviews, links and mentions). You can’t move your office, but you can win relevance and prominence.",
+          "For a multi-office immigration firm, optimized Google Business Profiles produced 1,053 calls in seven months, with calls up 75%, direction requests up 71% and a top-5 map ranking.",
+        ],
+      },
+      {
+        kind: "features",
+        id: "services",
+        eyebrow: "What’s included",
+        heading: "Our local SEO for law firms",
+        items: [
+          { title: "Google Business Profile setup", text: "The right primary category, every service listed, accurate hours and real photos of your office and team." },
+          { title: "Weekly posts and Q&A", text: "Regular updates that keep the profile active and answer the questions people ask before calling." },
+          { title: "Review system", text: "A simple, ethical way to ask every satisfied client for a review, and a reply to every review." },
+          { title: "Name, address and phone everywhere", text: "The same business details on your site, profile and directories, so Google trusts the listing." },
+          { title: "Local pages", text: "A real page for each city or suburb you serve, linked from your profile." },
+          { title: "Call tracking", text: "Every call from Maps tracked, so you know which office and listing produce cases." },
+        ],
+      },
+      {
+        kind: "prose",
+        id: "gbp",
+        eyebrow: "Google Business Profile",
+        heading: "Is a Google Business Profile worth it for a law firm?",
+        paragraphs: [
+          "Yes. It’s free, it appears before the website results, and for many firms it is the largest source of phone calls. In our case study, one office’s calls from its profile rose 3.8 times.",
+        ],
+      },
+      {
+        kind: "faq",
+        id: "faq",
+        heading: "Frequently asked questions",
+        items: [
+          { q: "How do I get my law firm on Google Maps?", a: "Create and verify a Google Business Profile at your office address, choose the right primary category (for example “Immigration attorney”), list every service, add photos and start collecting reviews." },
+          { q: "How long does it take to rank in the map pack?", a: "Often a few months in suburbs and smaller cities, longer in big city centers. Steady reviews and an active profile matter more than a sudden push." },
+          { q: "Can a law firm with no office rank on Google Maps?", a: "A Google Business Profile needs a real address where you meet clients or a service area. Virtual offices often get suspended, so we don’t recommend them." },
+          { q: "How do I get more Google reviews for my law firm?", a: "Ask every satisfied client at the moment the case goes well, send a direct review link, and reply to every review. Never offer anything in return, and follow your state bar’s rules." },
+        ],
+      },
+    ],
+    closing: {
+      heading: "Where does your firm show on the map?",
+      text: "Get a free AI lead audit: a short video of your map ranking, profile and reviews, with the first fixes we’d make.",
+    },
+    relatedStories: [13, 12, 17],
   },
 ];
 
