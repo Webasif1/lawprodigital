@@ -35,3 +35,8 @@ Suggested build:
 ## Copy rules
 
 All copy follows `src/content/COPY_RULES.md` (no banned words). Every number comes from a published case study and should link to it.
+
+## Already live in this PR (no new routes needed)
+
+- New service pages: /bankruptcy-law-firm-marketing/, /personal-injury-lawyer-seo/, /law-firm-lead-generation/, /local-seo-for-law-firms/ (src/content/services.ts)
+- New personal injury city pages: Miami, Orlando, San Antonio, Atlanta, Fort Lauderdale (src/content/locations.ts)
