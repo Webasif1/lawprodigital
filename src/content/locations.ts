@@ -1701,7 +1701,7 @@ export const locations: Location[] = [
     ],
     closing: closing("Spring", "north Harris County"), updated: "2026-10-30",
   },
-  /* ---------- Personal injury wave 3 (Dec 2026): cities where Google suggests injury-marketing searches ---------- */
+  /* ---------- Personal injury wave 3 (Dec 2026): Miami, Orlando, San Antonio, Atlanta and Fort Lauderdale ---------- */
   {
     slug: "miami-fl", practice: "personal-injury", city: "Miami", state: "Florida", stateCode: "FL", metro: "Miami",
     neighbors: ["Doral", "Hialeah", "Coral Gables", "Kendall", "Miami Beach", "North Miami", "Miami-Dade County"],
