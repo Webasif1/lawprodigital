@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ServicePage } from "@/components/service/ServicePage";
+import { type PlaceLink, ServicePage } from "@/components/service/ServicePage";
+import { cityHubHref, cityHubs } from "@/content/city-hubs";
+import { locationHref, locations } from "@/content/locations";
+import { plainText, postsLinkingTo } from "@/lib/blog";
 import { getService, services } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
 
@@ -26,5 +29,22 @@ export default async function SlugPage({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) notFound();
-  return <ServicePage service={service} />;
+  const guides: PlaceLink[] = postsLinkingTo(`/${slug}/`).map((p) => ({ label: plainText(p.h1), href: p.href }));
+  return <ServicePage service={service} places={placesFor(slug)} guides={guides} />;
+}
+
+/** City pages that hang off a service page, so each one is a click away from its parent. */
+function placesFor(slug: string) {
+  if (slug === "law-firm-seo")
+    return {
+      heading: "Law firm SEO by city and state",
+      intro: "Local pages for the markets we serve, each linking to its immigration, injury and bankruptcy pages.",
+      links: cityHubs.map((h) => ({ label: h.kind === "state" ? `Law firm marketing in ${h.name}` : `Law firm SEO in ${h.name}, ${h.stateCode}`, href: cityHubHref(h.slug) })),
+    };
+  if (slug === "bankruptcy-law-firm-marketing")
+    return {
+      heading: "Bankruptcy law firm marketing by city",
+      links: locations.filter((l) => l.practice === "bankruptcy").map((l) => ({ label: `Bankruptcy law firm marketing in ${l.city}, ${l.stateCode}`, href: locationHref(l) })),
+    };
+  return undefined;
 }
