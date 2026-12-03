@@ -6,9 +6,9 @@ import type { Faq, Step } from "./services";
  */
 
 export const seo = {
-  title: "Immigration Law Firm Marketing Agency, AI-Powered | Law Pro Digital",
+  title: "Law Firm Marketing Agency for Immigration & Injury Firms | Law Pro Digital",
   description:
-    "Law Pro Digital helps US immigration law firms sign more clients with Meta Ads, SEO, AI search (AEO/GEO) and AI intake. 915 new clients in 9 months for one firm.",
+    "Law Pro Digital helps US immigration, personal injury and bankruptcy law firms sign more clients with Meta Ads, SEO, AI search (AEO/GEO) and AI intake. 915 new clients in 9 months for one firm.",
 };
 
 export const hero = {
