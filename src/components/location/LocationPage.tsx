@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { videoTestimonial } from "@/content/testimonials";
+import { cityHubHref, hubForLocation } from "@/content/city-hubs";
 import { entitySentence, getLocation, injuryProof, type Location, locationHref, locationProof, practiceHubs } from "@/content/locations";
 import { contact, site } from "@/content/site";
 import { founder } from "@/content/home";
@@ -25,6 +26,7 @@ export function LocationPage({ location: l }: { location: Location }) {
   const place = `${l.city}, ${l.stateCode}`;
   const proof = l.practice === "immigration" ? locationProof : injuryProof;
   const related = l.related.map((slug) => getLocation(l.practice, slug)).filter((x): x is Location => Boolean(x));
+  const cityHub = hubForLocation(l.practice, l.slug);
 
   const jsonLd: object[] = [
     {
@@ -241,6 +243,12 @@ export function LocationPage({ location: l }: { location: Location }) {
             <p className="mt-6 leading-relaxed text-muted">
               Part of our <Link href={`/${hub.slug}/`} className="font-semibold text-navy underline decoration-gold underline-offset-4">{hub.label.toLowerCase()}</Link> across the {l.metro} area and beyond.
             </p>
+            {cityHub && (
+              <p className="mt-3 leading-relaxed text-muted">
+                All practice areas:{" "}
+                <Link href={cityHubHref(cityHub.slug)} className="font-semibold text-navy underline decoration-gold underline-offset-4">{`Law firm SEO and marketing in ${cityHub.name}, ${cityHub.stateCode}`}</Link>
+              </p>
+            )}
             {related.length > 0 && (
               <p className="mt-3 leading-relaxed text-muted">
                 Nearby:{" "}
