@@ -9,8 +9,8 @@ import { site } from "@/content/site";
 import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Pricing — Law Firm Marketing Plans",
-  description: "The question is not \"How much does it cost?\" The real question is, \"How many new cases will this generate?\"",
+  title: "Law Firm Marketing & SEO Pricing: Monthly Plans",
+  description: "Law firm marketing pricing: ads and AI intake from $1,500 a month plus ad spend, SEO and AI search from $2,500 a month. No long contracts. Custom plans available.",
   path: "/pricing/",
 });
 
