@@ -3,10 +3,13 @@ import { contact, quickLinks, site, socials } from "@/content/site";
 import { services, serviceHref, serviceLabels } from "@/content/services";
 import { WhatsAppIcon, WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 import { Logo } from "@/components/brand/Logo";
+import { cityHubHref, cityHubs } from "@/content/city-hubs";
+import { getPosts, plainText } from "@/lib/blog";
 
 export function Footer() {
   const year = new Date().getFullYear();
   const linkClass = "text-white/75 transition-colors duration-(--dur-fast) hover:text-gold";
+  const latestPosts = [...getPosts()].sort((a, b) => b.updated.localeCompare(a.updated) || a.slug.localeCompare(b.slug)).slice(0, 6);
 
   return (
     <footer className="on-dark bg-navy-deep text-white">
@@ -89,6 +92,37 @@ export function Footer() {
               </ul>
             )}
           </div>
+        </div>
+
+        <div className="grid gap-12 border-b border-white/10 py-12 lg:grid-cols-12">
+          <nav aria-label="Law firm SEO by city" className="lg:col-span-5">
+            <h2 className="eyebrow text-gold">Law firm SEO by city</h2>
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+              {cityHubs.map((h) => (
+                <li key={h.slug}>
+                  <Link href={cityHubHref(h.slug)} className={linkClass}>
+                    {h.kind === "state" ? `${h.name} (statewide)` : `${h.name}, ${h.stateCode}`}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="From the blog" className="lg:col-span-7">
+            <h2 className="eyebrow text-gold">From the blog</h2>
+            <ul className="mt-5 grid gap-3 text-sm sm:grid-cols-2 sm:gap-x-6">
+              {latestPosts.map((p) => (
+                <li key={p.slug}>
+                  <Link href={p.href} className={linkClass}>
+                    {plainText(p.h1)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/blog/" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-gold-soft">
+              All law firm marketing guides →
+            </Link>
+          </nav>
         </div>
 
         <div className="flex flex-col gap-3 pt-8 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
