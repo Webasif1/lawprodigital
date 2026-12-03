@@ -178,7 +178,7 @@ Growth wasn't a straight line. January (68 clients) and April–May (89 and 86) 
 
 ## **Story 2 · The Meta Ads engine: 15,738 conversations and leads**
 
-**URL:** /case-study/facebook-ads-for-immigration-lawyers/ **Primary keyword:** Facebook ads for immigration lawyers **SEO title:** Facebook Ads for Immigration Lawyers: 15,738 Conversations, Real Clients | Law Pro Digital **Meta description:** How we built a messaging-first Meta Ads system for a multi-office immigration firm: 117 campaigns, 15,738 conversations and leads, and one signed client for every 21 conversations. **Schema:** Article, FAQPage, Organization
+**URL:** /case-study/facebook-ads-for-immigration-lawyers/ **Primary keyword:** Facebook ads for immigration lawyers **SEO title:** Case Study: Facebook Ads for Immigration Lawyers, 15,738 Conversations | Law Pro Digital **Meta description:** How we built a messaging-first Meta Ads system for a multi-office immigration firm: 117 campaigns, 15,738 conversations and leads, and one signed client for every 21 conversations. **Schema:** Article, FAQPage, Organization
 
 ### **Do Facebook ads work for immigration lawyers? Here's what 117 campaigns taught us**
 
@@ -1164,7 +1164,7 @@ In mid-2026 the website moved from WordPress to a new platform (Next.js) at the 
 
 ## **Story 13 · Google Maps as a phone line: 1,053 calls in seven months**
 
-**URL:** /case-study/law-firm-google-business-profile-calls/ **Primary keyword:** Google Business Profile for lawyers **SEO title:** Google Business Profile for Lawyers: 1,053 Calls and a Top-5 Map Ranking | Law Pro Digital **Meta description:** How a multi-office immigration firm turned its Google Business Profiles into a steady phone line: calls up 75%, directions up 71%, one office's calls up 3.8x. **Schema:** Article, FAQPage, Organization, LocalBusiness (per office page)
+**URL:** /case-study/law-firm-google-business-profile-calls/ **Primary keyword:** law firm Google Business Profile case study **SEO title:** Case Study: 1,053 Calls From Google Business Profiles and a Top-5 Map Ranking | Law Pro Digital **Meta description:** How a multi-office immigration firm turned its Google Business Profiles into a steady phone line: calls up 75%, directions up 71%, one office's calls up 3.8x. **Schema:** Article, FAQPage, Organization, LocalBusiness (per office page)
 
 ### How a law firm's Google profiles became its most reliable phone line
 
@@ -1517,7 +1517,7 @@ In September, 370 of 478 calls still had no recorded source. The next step is an
 
 ## Story 17 · Bankruptcy: from a messy website to 14 Google LSA leads
 
-**URL:** /case-study/bankruptcy-lawyer-marketing-from-scratch/ **Primary keyword:** bankruptcy lawyer marketing **SEO title:** Bankruptcy Lawyer Marketing: 14 Google LSA Leads at $132 Each | Law Pro Digital **Meta description:** How we rebuilt a Maryland bankruptcy firm's website, social media and Google Local Services Ads in 6 months, and turned $1,855 into 14 qualified leads. **Schema:** Article, FAQPage, Organization
+**URL:** /case-study/bankruptcy-lawyer-marketing-from-scratch/ **Primary keyword:** bankruptcy law firm case study **SEO title:** Bankruptcy Firm Case Study: 14 Google LSA Leads at $132 Each | Law Pro Digital **Meta description:** How we rebuilt a Maryland bankruptcy firm's website, social media and Google Local Services Ads in 6 months, and turned $1,855 into 14 qualified leads. **Schema:** Article, FAQPage, Organization
 
 ### How a bankruptcy firm went from a messy website to 14 Google LSA leads in one month
 
@@ -1634,9 +1634,9 @@ After 6 months, Timothy Chambers shared his experience working with us.
 
 ## Story 18 · The full growth system: five channels and one fast intake
 
-**URL:** /case-study/immigration-law-firm-marketing-strategy/ **Primary keyword:** immigration law firm marketing strategy **SEO title:** Immigration Law Firm Marketing Strategy: The 5-Channel System | Law Pro Digital **Meta description:** The full marketing system behind a US immigration firm's 45% growth in signed clients: attorney videos, Meta ads, Google Ads, Local Services Ads, Google Maps and 5-minute intake. **Schema:** Article, FAQPage, Organization
+**URL:** /case-study/immigration-law-firm-marketing-strategy/ **Primary keyword:** immigration law firm growth case study **SEO title:** Case Study: The 5-Channel System Behind 45% More Signed Clients | Law Pro Digital **Meta description:** The full marketing system behind a US immigration firm's 45% growth in signed clients: attorney videos, Meta ads, Google Ads, Local Services Ads, Google Maps and 5-minute intake. **Schema:** Article, FAQPage, Organization
 
-### The immigration law firm marketing strategy behind 45% more signed clients
+### The 5-channel system behind 45% more signed clients at an immigration firm
 
 *Subhead:* Five channels working as one system, and one rule for every new lead: a real person replies within 5 minutes.
 

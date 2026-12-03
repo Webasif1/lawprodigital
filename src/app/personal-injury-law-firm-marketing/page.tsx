@@ -3,7 +3,7 @@ import { LocationHub } from "@/components/location/LocationHub";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Personal Injury & Bankruptcy Law Firm Marketing by City",
+  title: "Personal Injury Law Firm Marketing by City",
   description:
     "Local SEO, Google Local Services Ads, AI search and AI intake for personal injury and bankruptcy law firms. Custom packages from a law-firm-only team.",
   path: "/personal-injury-law-firm-marketing/",
