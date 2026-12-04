@@ -12,7 +12,7 @@
 
 import type { Faq, Step } from "./services";
 
-export type Practice = "immigration" | "personal-injury";
+export type Practice = "immigration" | "personal-injury" | "bankruptcy";
 
 export type LocalStat = { value: string; label: string; source: { label: string; href: string } };
 
@@ -46,6 +46,8 @@ export type Location = {
 export const practiceHubs: Record<Practice, { slug: string; label: string; short: string; firms: string }> = {
   immigration: { slug: "immigration-law-firm-marketing", label: "Immigration Law Firm Marketing", short: "Immigration", firms: "immigration law firms" },
   "personal-injury": { slug: "personal-injury-law-firm-marketing", label: "Personal Injury Law Firm Marketing", short: "Personal injury", firms: "personal injury and bankruptcy law firms" },
+  /** The hub is the /bankruptcy-law-firm-marketing/ service page, which lists these city pages. */
+  bankruptcy: { slug: "bankruptcy-law-firm-marketing", label: "Bankruptcy Law Firm Marketing", short: "Bankruptcy", firms: "bankruptcy law firms" },
 };
 
 /** Proof shown on every page. Each figure links to the story it comes from. */
@@ -95,6 +97,15 @@ const injuryServices = (city: string, state: string): LocalService[] => [
   { title: "Content writing", answer: `Clear articles that answer what ${city} clients ask after an accident or about bankruptcy.`, text: `${state} filing deadlines, insurance steps, Chapter 7 vs Chapter 13 guides, reviewed by your attorneys.` },
   { title: "Website design", answer: "A fast, mobile-first site built to turn visitors into consultations.", text: "Click-to-call, text and booking on every page.", href: "/website-design/" },
   { title: "Branding and video marketing", answer: "Attorney-led video that builds trust before the first call.", text: "Short videos for Facebook, Instagram and YouTube, plus a clear brand that stands apart from TV firms.", href: "/video-marketing-for-law-firms/" },
+];
+
+const bankruptcyServices = (city: string, state: string): LocalService[] => [
+  { title: "Google Local Services Ads", answer: "Pay per lead, with the Google Screened badge above the regular ads.", text: "Our main channel for bankruptcy cases. For one bankruptcy firm, $1,855 in LSA spend produced 14 qualified leads at $132 each.", href: "/law-firm-ppc-agency/" },
+  { title: "Local SEO and Google Business Profile", answer: `Your firm in the map pack when people search for a bankruptcy lawyer near ${city}.`, text: "Profile setup, weekly posts, photos, reviews and Q&A, so private, late-night searches find you first.", href: "/local-seo-for-law-firms/" },
+  { title: "Chapter 7 and Chapter 13 pages", answer: `Plain-English pages that answer what ${city} debt clients ask: house, car, wages and tax refunds.`, text: `Separate pages for Chapter 7, Chapter 13, wage garnishment and foreclosure, written around ${state} exemptions and reviewed by your attorneys.`, href: "/law-firm-seo/" },
+  { title: "AEO and GEO (AI search)", answer: `We get your firm named when people ask ChatGPT or Google's AI Overviews about bankruptcy in ${city}.`, text: "Answer-first pages, consistent business facts across the web, FAQ and schema markup.", href: "/ai-search-optimization-for-lawyers/" },
+  { title: "AI client intake", answer: "Every debt inquiry gets a reply in seconds, day or night, and the consultation is booked in the same conversation.", text: "AI chat on your site, text and Messenger that qualifies the case and hands it to your team.", href: "/ai-solutions/" },
+  { title: "Website design", answer: "A fast, calm, mobile-first site that turns worried visitors into consultations.", text: "Costs and payment plans stated up front, click-to-call and booking on every page.", href: "/website-design/" },
 ];
 
 const process = (city: string): { heading: string; intro: string; steps: Step[] } => ({
@@ -1901,6 +1912,167 @@ export const locations: Location[] = [
       ...commonFaq("Fort Lauderdale"),
     ],
     closing: closing("Fort Lauderdale", "Broward County"), updated: "2026-12-02",
+  },
+  /* ---------- Bankruptcy (Dec 2026): Houston, Dallas, Tampa, Miami ---------- */
+  {
+    slug: "houston-tx", practice: "bankruptcy", city: "Houston", state: "Texas", stateCode: "TX", metro: "Houston",
+    neighbors: ["Pasadena", "Pearland", "Sugar Land", "Katy", "Humble", "Baytown", "Harris County"],
+    related: ["dallas-tx", "tampa-fl", "miami-fl"],
+    metaTitle: "Houston Bankruptcy Attorney Marketing: Chapter 7 & 13",
+    metaDescription: "Houston bankruptcy firms: Google Local Services Ads, Google Maps, Spanish pages, AI search and fast intake for Chapter 7 and 13 cases. Custom plans.",
+    primaryKeyword: "bankruptcy attorney marketing houston",
+    eyebrow: "Houston, TX · Harris County",
+    h1: { lead: "Bankruptcy Attorney Marketing in", emphasis: "Houston, TX" },
+    answer: "Law Pro Digital helps Houston bankruptcy firms get more Chapter 7 and Chapter 13 cases from Google. We run Local Services Ads, rank your firm in Google Maps and AI answers, build plain-English pages in Spanish and English, and reply to every inquiry in seconds with AI intake.",
+    market: {
+      heading: "Houston: a large, bilingual market with a broad homestead exemption",
+      intro: "Houston has about 2.4 million residents, and nearly half speak another language at home. Texas protects a homestead with no dollar cap (acreage limits apply), so \"Will I lose my house?\" is the question your pages must answer first, in English and Spanish.",
+      stats: [
+        { value: "2,397,315", label: "residents (July 2025 estimate)", source: census("houstoncitytexas") },
+        { value: "47.1%", label: "speak a language other than English at home", source: census("houstoncitytexas") },
+        { value: "44.2%", label: "of residents are Hispanic or Latino", source: census("houstoncitytexas") },
+        { value: "29.3%", label: "were born outside the US (2020–2024)", source: census("houstoncitytexas") },
+      ],
+      note: "What it means for your firm: debt clients search privately, often at night and often in Spanish. Clear answers and an instant reply win them.",
+    },
+    problems: {
+      heading: "Why Houston bankruptcy firms lose clients they should sign",
+      intro: "What we see when we audit Houston bankruptcy firms.",
+      items: [
+        { title: "Directories and national firms fill the results", text: "Local firms without clear Chapter 7 and Chapter 13 pages get pushed below directory listings and firms that advertise statewide." },
+        { title: "Private questions go unanswered", text: "People want to know about their house, car, wages and tax refund before they call. Pages full of legal jargon lose them." },
+        { title: "No Local Services Ads", text: "LSA charges per lead and sits above the regular ads. Firms that skip it give the top of the page to competitors." },
+      ],
+    },
+    services: { heading: "What we do for Houston bankruptcy firms", intro: "Measured to signed cases, in one monthly scorecard.", items: bankruptcyServices("Houston", "Texas") },
+    process: process("Houston"), comparison: comparison("Houston"),
+    faq: [
+      { q: "Do Local Services Ads work for Houston bankruptcy firms?", a: "They work well for firms that answer quickly, because you pay per lead and appear at the very top of Google. For one bankruptcy firm, LSA produced 14 qualified leads at $132 each." },
+      { q: "Do you write Spanish bankruptcy pages?", a: "Yes. Chapter 7, Chapter 13, wage garnishment and foreclosure pages in natural Spanish, reviewed by your attorneys for accuracy." },
+      { q: "How much does bankruptcy marketing cost in Houston?", a: "Plans start at $1,500 a month plus ad spend. Houston firms often add SEO and AI search ($2,500 a month) for steady organic cases." },
+      ...commonFaq("Houston"),
+    ],
+    closing: closing("Houston", "Harris County"), updated: "2026-12-04",
+  },
+  {
+    slug: "dallas-tx", practice: "bankruptcy", city: "Dallas", state: "Texas", stateCode: "TX", metro: "Dallas–Fort Worth",
+    neighbors: ["Irving", "Garland", "Mesquite", "Richardson", "Grand Prairie", "Plano", "Dallas County"],
+    related: ["houston-tx", "tampa-fl", "miami-fl"],
+    metaTitle: "Dallas Bankruptcy Lawyer SEO & Local Services Ads",
+    metaDescription: "Dallas bankruptcy firms: local SEO, Google Maps, Local Services Ads, AI search and AI intake that turn debt searches into signed Chapter 7 and 13 cases.",
+    primaryKeyword: "bankruptcy lawyer seo dallas",
+    eyebrow: "Dallas, TX · Dallas County",
+    h1: { lead: "Bankruptcy Lawyer SEO in", emphasis: "Dallas, TX" },
+    answer: "Law Pro Digital helps Dallas bankruptcy firms rank in Google Maps and AI answers across Dallas County, run Local Services Ads that charge per lead, and answer every debt inquiry in seconds with AI intake, so your own leads replace bought ones.",
+    market: {
+      heading: "Dallas: a city-by-city bankruptcy market",
+      intro: "Dallas has about 1.3 million residents, and nearly one in four was born outside the US. Clients search in their own city (Irving, Garland, Mesquite), not \"DFW\", so a strong local profile and clear pages for each chapter type win the searches near your office.",
+      stats: [
+        { value: "1.31M", label: "residents (2024)", source: { label: "Data USA (US Census ACS, 2024)", href: "https://datausa.io/profile/geo/dallas-tx" } },
+        { value: "$70,518", label: "median household income (2024)", source: { label: "Data USA (US Census ACS, 2024)", href: "https://datausa.io/profile/geo/dallas-tx" } },
+        { value: "16.7%", label: "poverty rate (2024)", source: { label: "Data USA (US Census ACS, 2024)", href: "https://datausa.io/profile/geo/dallas-tx" } },
+        { value: "23.3%", label: "were born outside the US (2024)", source: { label: "Data USA (US Census ACS, 2024)", href: "https://datausa.io/profile/geo/dallas-tx" } },
+      ],
+      note: "What it means for your firm: many Dallas households are one emergency away from debt trouble. The firm that explains options clearly, in English and Spanish, earns the call.",
+    },
+    problems: {
+      heading: "Why Dallas bankruptcy firms buy leads they don't need",
+      intro: "What we see when we audit Dallas bankruptcy firms.",
+      items: [
+        { title: "Bought leads go to several firms", text: "Purchased bankruptcy leads are often sold more than once. Your own Local Services Ads and map listing produce leads only you receive." },
+        { title: "One page for everything", text: "Chapter 7, Chapter 13, wage garnishment and foreclosure each need their own page. A single \"bankruptcy\" page rarely ranks for any of them." },
+        { title: "Slow replies", text: "Debt clients message several firms. The first clear answer usually wins the consultation." },
+      ],
+    },
+    services: { heading: "What we do for Dallas bankruptcy firms", intro: "Your own leads, measured to signed cases.", items: bankruptcyServices("Dallas", "Texas") },
+    process: process("Dallas"), comparison: comparison("Dallas"),
+    faq: [
+      { q: "How long does bankruptcy SEO take in Dallas?", a: "Map pack gains near your office often show within a few months. Competitive citywide terms take longer. We report rankings, calls and signed cases every month." },
+      { q: "Can you cover Fort Worth too?", a: "Yes. Fort Worth has its own injury and bankruptcy page, and one plan can cover both sides of the metro." },
+      { q: "Are your Dallas bankruptcy leads shared?", a: "No. Campaigns run in your own Google accounts, so every lead belongs to your firm." },
+      ...commonFaq("Dallas"),
+    ],
+    closing: closing("Dallas", "Dallas County"), updated: "2026-12-04",
+  },
+  {
+    slug: "tampa-fl", practice: "bankruptcy", city: "Tampa", state: "Florida", stateCode: "FL", metro: "Tampa Bay",
+    neighbors: ["Brandon", "Riverview", "Temple Terrace", "Wesley Chapel", "Town 'n' Country", "Plant City", "Hillsborough County"],
+    related: ["miami-fl", "houston-tx", "dallas-tx"],
+    metaTitle: "Tampa Bankruptcy Attorney Marketing That Signs Cases",
+    metaDescription: "Tampa bankruptcy firms: Google Local Services Ads, local SEO, AI search and AI intake that win Chapter 7 and 13 clients from directories and big firms.",
+    primaryKeyword: "bankruptcy attorney marketing tampa",
+    eyebrow: "Tampa, FL · Hillsborough County",
+    h1: { lead: "Bankruptcy Attorney Marketing in", emphasis: "Tampa, FL" },
+    answer: "Law Pro Digital helps Tampa bankruptcy firms win clients from directories and large firms. We run Local Services Ads, rank your firm in Google Maps and AI answers, publish plain-English Chapter 7 and 13 pages, and reply to every inquiry in seconds with AI intake.",
+    market: {
+      heading: "Tampa: clients who don't know what Florida protects",
+      intro: "Tampa has more than 413,000 residents at the center of the Tampa Bay market. Florida's homestead exemption protects a primary home with no dollar cap (size limits apply), which many debt clients don't know. A page that explains it clearly earns their trust.",
+      stats: [
+        { value: "413,554", label: "residents (July 2025 estimate)", source: census("tampacityflorida") },
+        { value: "28.3%", label: "speak a language other than English at home", source: census("tampacityflorida") },
+        { value: "26.2%", label: "of residents are Hispanic or Latino", source: census("tampacityflorida") },
+        { value: "19.4%", label: "were born outside the US (2020–2024)", source: census("tampacityflorida") },
+      ],
+      note: "What it means for your firm: bankruptcy clients pick whoever explains their options clearly. Clear answers beat bigger budgets.",
+    },
+    problems: {
+      heading: "Why Tampa bankruptcy firms lose local clients",
+      intro: "What we see when we audit Tampa Bay bankruptcy firms.",
+      items: [
+        { title: "Directory listings fill page one", text: "Large directories and corporate firms take much of the first page for bankruptcy searches. Local firms with clear pages and reviews can still stand out." },
+        { title: "Clients don't know Florida's exemptions", text: "People assume they'll lose their home or car. Firms that answer those questions plainly get the consultation." },
+        { title: "After-hours inquiries go unanswered", text: "Debt clients research late at night. AI intake replies in seconds and books the consultation." },
+      ],
+    },
+    services: { heading: "What we do for Tampa bankruptcy firms", intro: "Measured to signed cases, in one monthly scorecard.", items: bankruptcyServices("Tampa", "Florida") },
+    process: process("Tampa"), comparison: comparison("Tampa"),
+    faq: [
+      { q: "Do you cover Brandon and Riverview?", a: "Yes. One plan can cover Tampa and the rest of Hillsborough County." },
+      { q: "Is Google Local Services Ads available for Tampa bankruptcy firms?", a: "Bankruptcy is a supported LSA category in many markets. We check availability for your area during the free audit." },
+      { q: "How much does bankruptcy marketing cost in Tampa?", a: "Plans start at $1,500 a month plus ad spend, with custom packages around your caseload." },
+      ...commonFaq("Tampa"),
+    ],
+    closing: closing("Tampa", "Hillsborough County"), updated: "2026-12-04",
+  },
+  {
+    slug: "miami-fl", practice: "bankruptcy", city: "Miami", state: "Florida", stateCode: "FL", metro: "Miami",
+    neighbors: ["Hialeah", "Doral", "Kendall", "Coral Gables", "North Miami", "Miami Gardens", "Miami-Dade County"],
+    related: ["tampa-fl", "houston-tx", "dallas-tx"],
+    metaTitle: "Miami Bankruptcy Lawyer Marketing in Spanish & English",
+    metaDescription: "Miami bankruptcy firms: Spanish-first pages, Google Maps, Local Services Ads, AI search and WhatsApp intake for Chapter 7 and 13 clients. Custom plans.",
+    primaryKeyword: "bankruptcy lawyer marketing miami",
+    eyebrow: "Miami, FL · Miami-Dade County",
+    h1: { lead: "Bankruptcy Lawyer Marketing in", emphasis: "Miami, FL" },
+    answer: "Law Pro Digital helps Miami bankruptcy firms reach clients in Spanish and English. We build Spanish-first Chapter 7 and 13 pages, run Local Services Ads, rank your firm in Google Maps and AI answers, and reply on WhatsApp in seconds with AI intake.",
+    market: {
+      heading: "Miami: debt clients who search in Spanish first",
+      intro: "More than three in four Miami residents speak another language at home. People facing debt read, compare and message in Spanish, and many first ask a relative or an AI tool which firm to call.",
+      stats: [
+        { value: "489,812", label: "residents (July 2025 estimate)", source: census("miamicityflorida") },
+        { value: "77.2%", label: "speak a language other than English at home", source: census("miamicityflorida") },
+        { value: "71.5%", label: "of residents are Hispanic or Latino", source: census("miamicityflorida") },
+        { value: "57.7%", label: "were born outside the US (2020–2024)", source: census("miamicityflorida") },
+      ],
+      note: "What it means for your firm: \"abogado de bancarrota\" searches need real Spanish pages and Spanish intake, not one translated page.",
+    },
+    problems: {
+      heading: "Why Miami bankruptcy firms miss Spanish-speaking clients",
+      intro: "What we see when we audit South Florida bankruptcy firms.",
+      items: [
+        { title: "Spanish searches find someone else", text: "Clients searching in Spanish find the firms that built full Spanish pages, Google posts and reviews." },
+        { title: "WhatsApp messages wait overnight", text: "Many Miami clients prefer WhatsApp. AI intake answers in seconds and books the consultation." },
+        { title: "Clients fear losing their home", text: "Explaining Florida's homestead exemption in plain language turns a worried visitor into a consultation." },
+      ],
+    },
+    services: { heading: "What we do for Miami bankruptcy firms", intro: "Spanish-first, measured to signed cases.", items: bankruptcyServices("Miami", "Florida") },
+    process: process("Miami"), comparison: comparison("Miami"),
+    faq: [
+      { q: "Can you run bankruptcy ads in Spanish?", a: "Yes, with Spanish landing pages and Spanish intake, so the conversation stays in the client's language." },
+      { q: "Do you cover Hialeah and Doral?", a: "Yes. One plan can cover Miami-Dade, and Broward if you need it." },
+      { q: "How much does bankruptcy marketing cost in Miami?", a: "Plans start at $1,500 a month plus ad spend. Bilingual campaigns usually call for a custom package." },
+      ...commonFaq("Miami"),
+    ],
+    closing: closing("Miami", "Miami-Dade County"), updated: "2026-12-04",
   },
 ];
 

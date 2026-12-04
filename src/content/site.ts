@@ -66,6 +66,7 @@ export const mainNav: NavLink[] = [
   { label: "AI Solutions", href: "/ai-solutions/" },
   { label: "Case Studies", href: "/case-study/" },
   { label: "Locations", href: "/immigration-law-firm-marketing/" },
+  { label: "Blog", href: "/blog/" },
   { label: "Pricing", href: "/pricing/" },
   { label: "About", href: "/about-us/" },
 ];
@@ -75,7 +76,9 @@ export const quickLinks: NavLink[] = [
   { label: "About Us", href: "/about-us/" },
   { label: "AI Solutions", href: "/ai-solutions/" },
   { label: "Case Studies", href: "/case-study/" },
+  { label: "Blog", href: "/blog/" },
   { label: "Immigration Firms by City", href: "/immigration-law-firm-marketing/" },
+  { label: "Law Firm SEO by City", href: "/law-firm-seo/" },
   { label: "Pricing", href: "/pricing/" },
   { label: "Contact Us", href: "/contact-us/" },
 ];

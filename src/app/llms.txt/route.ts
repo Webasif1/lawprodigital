@@ -4,6 +4,8 @@ import { services, serviceHref } from "@/content/services";
 import { contact, site } from "@/content/site";
 import { founder, proof } from "@/content/home";
 import { getStories } from "@/lib/stories";
+import { cityHubHref, cityHubs } from "@/content/city-hubs";
+import { getPosts, plainText } from "@/lib/blog";
 
 /**
  * /llms.txt — a plain-Markdown guide to the site for AI assistants and answer engines (llmstxt.org format).
@@ -52,10 +54,24 @@ export function GET() {
     link(practiceHubs.immigration.label + " by city", `/${practiceHubs.immigration.slug}/`),
     ...byPractice("immigration"),
     "",
-    "## Personal injury and bankruptcy law firm marketing by city",
+    "## Personal injury law firm marketing by city",
     "",
     link(practiceHubs["personal-injury"].label + " by city", `/${practiceHubs["personal-injury"].slug}/`),
     ...byPractice("personal-injury"),
+    "",
+    "## Bankruptcy law firm marketing by city",
+    "",
+    link(practiceHubs.bankruptcy.label, `/${practiceHubs.bankruptcy.slug}/`),
+    ...byPractice("bankruptcy"),
+    "",
+    "## Law firm SEO and marketing by city and state",
+    "",
+    ...cityHubs.map((h) => link(h.metaTitle, cityHubHref(h.slug), h.metaDescription)),
+    "",
+    "## Guides for law firm owners",
+    "",
+    link("Law firm marketing blog", "/blog/"),
+    ...getPosts().map((p) => link(plainText(p.h1), p.href, p.description)),
     "",
     "## Company",
     "",
