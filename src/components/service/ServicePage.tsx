@@ -13,7 +13,17 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import Link from "next/link";
 
-export function ServicePage({ service }: { service: Service }) {
+export type PlaceLink = { label: string; href: string };
+
+type ServicePageProps = {
+  service: Service;
+  /** City pages under this service (e.g. city hubs for /law-firm-seo/, bankruptcy city pages for /bankruptcy-law-firm-marketing/). */
+  places?: { heading: string; intro?: string; links: PlaceLink[] };
+  /** Blog posts that link to this page. */
+  guides?: PlaceLink[];
+};
+
+export function ServicePage({ service, places, guides = [] }: ServicePageProps) {
   const path = serviceHref(service.slug);
   const related = service.relatedStories.map(getStoryByNumber).filter((s): s is Story => Boolean(s));
   const faq = service.sections.find((s) => s.kind === "faq");
@@ -73,6 +83,40 @@ export function ServicePage({ service }: { service: Service }) {
                 <StoryCard key={story.slug} story={story} />
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {places && places.links.length > 0 && (
+        <section aria-labelledby="places-heading" className="border-t border-line bg-wash">
+          <div className="container-x section-y">
+            <SectionHeading eyebrow="Locations" title={<span id="places-heading">{places.heading}</span>} intro={places.intro} />
+            <ul className="mt-10 flex flex-wrap gap-3">
+              {places.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="inline-flex min-h-11 items-center rounded-tag bg-surface px-4 font-medium ring-1 ring-line transition-colors hover:ring-gold">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {guides.length > 0 && (
+        <section aria-labelledby="guides-heading" className="border-t border-line bg-paper">
+          <div className="container-x section-y">
+            <SectionHeading eyebrow="Guides" title={<span id="guides-heading">Read more on this topic</span>} />
+            <ul className="mt-8 grid gap-3">
+              {guides.map((g) => (
+                <li key={g.href}>
+                  <Link href={g.href} className="text-lg font-semibold text-navy underline decoration-gold underline-offset-4 hover:text-brass">
+                    {g.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}
