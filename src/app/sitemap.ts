@@ -11,7 +11,7 @@ import { blogUpdated, getPosts } from "@/lib/blog";
  * When the main pages last changed (the custom-site relaunch). Bump it when you edit page
  * content, so Google and Bing know to re-crawl; a date that changes on every deploy gets ignored.
  */
-const PAGES_UPDATED = "2026-12-08";
+const PAGES_UPDATED = "2026-12-09";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => new URL(path, site.url).toString();
