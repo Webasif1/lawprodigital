@@ -107,6 +107,11 @@ const nextConfig: NextConfig = {
       { source: "/author/:slug/", destination: caseStudies, permanent: true },
       { source: "/feed/", destination: "/", permanent: false },
       { source: "/comments/feed/", destination: "/", permanent: false },
+      // Old WordPress pages that Bing and Google still list (e.g. "Home-2").
+      { source: "/home-2/", destination: "/", permanent: true },
+      { source: "/home/", destination: "/", permanent: true },
+      { source: "/about/", destination: "/about-us/", permanent: true },
+      { source: "/contact/", destination: "/contact-us/", permanent: true },
     ];
   },
 };
