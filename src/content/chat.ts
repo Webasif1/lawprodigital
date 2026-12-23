@@ -16,7 +16,7 @@ export function chatSystemPrompt() {
     .map((s) => `- ${s.label} ${s.href}`)
     .join("\n");
   const pricing = pricingTeaser.map((p) => `${p.name} ${p.price}${p.note ? ` ${p.note}` : ""}`).join("; ");
-  const serviceList = services.map((s) => `- ${s.navLabel} /${s.slug}/`).join("\n");
+  const serviceList = services.filter((s) => s.inChat !== false).map((s) => `- ${s.navLabel} /${s.slug}/`).join("\n");
 
   prompt = `You are ${site.name}'s website assistant and a live demo of the AI intake assistants we build for law firms. ${site.description}
 
