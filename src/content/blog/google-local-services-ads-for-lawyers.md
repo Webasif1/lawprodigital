@@ -51,6 +51,8 @@ Most firms do best running both. [Google Ads for law firms](/law-firm-ppc-agency
 
 Yes. Google lets you dispute leads that aren't valid, such as spam or a service you don't offer. Review and dispute weekly so your cost reflects real leads.
 
+If you'd rather not manage it yourself, see our [Local Services Ads management for law firms](/local-services-ads-management/).
+
 ## FAQ
 
 **Are Local Services Ads worth it for lawyers?**
