@@ -5,6 +5,7 @@ import { contact, site } from "@/content/site";
 import { founder, proof } from "@/content/home";
 import { getStories } from "@/lib/stories";
 import { cityHubHref, cityHubs } from "@/content/city-hubs";
+import { ppcCities, ppcCityHref } from "@/content/ppc-cities";
 import { getPosts, plainText } from "@/lib/blog";
 
 /**
@@ -67,6 +68,10 @@ export function GET() {
     "## Law firm SEO and marketing by city and state",
     "",
     ...cityHubs.map((h) => link(h.metaTitle, cityHubHref(h.slug), h.metaDescription)),
+    "",
+    "## Law firm PPC and Google Ads by city",
+    "",
+    ...ppcCities.map((c) => link(c.metaTitle, ppcCityHref(c.slug), c.metaDescription)),
     "",
     "## Guides for law firm owners",
     "",
