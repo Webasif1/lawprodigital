@@ -29,6 +29,33 @@ const HUB_SERVICES = [
   "video-marketing-for-law-firms",
 ];
 
+/** What changes between the SEO hubs (/law-firm-seo/[city]/) and the PPC city pages (/law-firm-ppc-agency/[city]/). */
+export type HubVariant = {
+  parent: { name: string; path: string };
+  serviceName: (place: string) => string;
+  serviceType: string;
+  services: string[];
+  href: (slug: string) => string;
+  getRelated: (slug: string) => CityHub | undefined;
+  relatedHeading: string;
+  relatedLabel: (h: CityHub) => string;
+  faqHeading: (name: string) => string;
+  /** The SEO hub for the same city, if any, linked from the PPC page. */
+  sibling?: (slug: string) => { label: string; href: string } | undefined;
+};
+
+export const seoHubVariant: HubVariant = {
+  parent: { name: "Law Firm SEO", path: "/law-firm-seo/" },
+  serviceName: (place) => `Law firm SEO and marketing in ${place}`,
+  serviceType: "Law firm SEO and digital marketing",
+  services: HUB_SERVICES,
+  href: cityHubHref,
+  getRelated: getCityHub,
+  relatedHeading: "Law firm SEO nearby",
+  relatedLabel: (h) => (h.kind === "state" ? `Law firm marketing in ${h.name}` : `Law firm SEO in ${h.name}, ${h.stateCode}`),
+  faqHeading: (name) => `Law firm SEO in ${name}: FAQ`,
+};
+
 const formatDate = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
 /** Practice-city pages under a hub: the explicit list for city hubs, every page in the state for state hubs. */
@@ -46,20 +73,21 @@ export function hubPracticePages(hub: CityHub): { practice: Practice; pages: Loc
  * City / state hub: answer first (speakable), proof and entity sentence, local context, services,
  * every practice-city page in the area, nearby hubs, guides, FAQ, contact form.
  */
-export function CityHubPage({ hub }: { hub: CityHub }) {
-  const path = cityHubHref(hub.slug);
+export function CityHubPage({ hub, variant = seoHubVariant }: { hub: CityHub; variant?: HubVariant }) {
+  const path = variant.href(hub.slug);
   const place = hub.kind === "state" ? hub.state : `${hub.name}, ${hub.stateCode}`;
   const groups = hubPracticePages(hub);
-  const related = hub.related.map(getCityHub).filter((h): h is CityHub => Boolean(h));
+  const related = hub.related.map(variant.getRelated).filter((h): h is CityHub => Boolean(h));
   const guides = hub.guides.map(getPost).filter((p): p is NonNullable<ReturnType<typeof getPost>> => Boolean(p));
-  const services = HUB_SERVICES.map(getService).filter((s): s is NonNullable<ReturnType<typeof getService>> => Boolean(s));
+  const sibling = variant.sibling?.(hub.slug);
+  const services = variant.services.map(getService).filter((s): s is NonNullable<ReturnType<typeof getService>> => Boolean(s));
 
   const jsonLd: object[] = [
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: `Law firm SEO and marketing in ${place}`,
-      serviceType: "Law firm SEO and digital marketing",
+      name: variant.serviceName(place),
+      serviceType: variant.serviceType,
       description: hub.metaDescription,
       url: absoluteUrl(path),
       provider: { "@id": `${site.url}/#organization` },
@@ -71,7 +99,7 @@ export function CityHubPage({ hub }: { hub: CityHub }) {
       offers: { "@type": "Offer", priceCurrency: "USD", price: "1500", description: "Monthly plans from $1,500 plus ad spend", url: absoluteUrl("/pricing/") },
     },
     breadcrumbJsonLd([
-      { name: "Law Firm SEO", path: "/law-firm-seo/" },
+      { name: variant.parent.name, path: variant.parent.path },
       { name: place, path },
     ]),
     faqJsonLd(hub.faq),
@@ -99,7 +127,7 @@ export function CityHubPage({ hub }: { hub: CityHub }) {
       <PageHero
         eyebrow={hub.eyebrow}
         crumbs={[
-          { name: "Law Firm SEO", path: "/law-firm-seo/" },
+          { name: variant.parent.name, path: variant.parent.path },
           { name: place, path },
         ]}
         title={
@@ -225,16 +253,23 @@ export function CityHubPage({ hub }: { hub: CityHub }) {
       {/* Nearby hubs + guides */}
       <section aria-labelledby="hub-more-heading" className="bg-paper">
         <div className="container-x section-y grid gap-12 lg:grid-cols-2">
-          {related.length > 0 && (
+          {(related.length > 0 || sibling) && (
             <div>
               <h2 id="hub-more-heading" className="font-display text-2xl font-bold">
-                Law firm SEO nearby
+                {variant.relatedHeading}
               </h2>
               <ul className="mt-6 flex flex-wrap gap-3">
+                {sibling && (
+                  <li>
+                    <Link href={sibling.href} className="inline-flex min-h-11 items-center rounded-tag bg-surface px-4 font-medium ring-1 ring-line hover:ring-gold">
+                      {sibling.label}
+                    </Link>
+                  </li>
+                )}
                 {related.map((h) => (
                   <li key={h.slug}>
-                    <Link href={cityHubHref(h.slug)} className="inline-flex min-h-11 items-center rounded-tag bg-surface px-4 font-medium ring-1 ring-line hover:ring-gold">
-                      {h.kind === "state" ? `Law firm marketing in ${h.name}` : `Law firm SEO in ${h.name}, ${h.stateCode}`}
+                    <Link href={variant.href(h.slug)} className="inline-flex min-h-11 items-center rounded-tag bg-surface px-4 font-medium ring-1 ring-line hover:ring-gold">
+                      {variant.relatedLabel(h)}
                     </Link>
                   </li>
                 ))}
@@ -258,7 +293,7 @@ export function CityHubPage({ hub }: { hub: CityHub }) {
         </div>
       </section>
 
-      <FaqList items={hub.faq} heading={`Law firm SEO in ${hub.name}: FAQ`} id="hub-faq-heading" />
+      <FaqList items={hub.faq} heading={variant.faqHeading(hub.name)} id="hub-faq-heading" />
 
       <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-24 bg-wash">
         <div className="container-x section-y grid gap-12 lg:grid-cols-12">

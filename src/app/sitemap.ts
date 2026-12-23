@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { getStories, STORIES_UPDATED } from "@/lib/stories";
 import { locationHref, locations, practiceHubs } from "@/content/locations";
 import { cityHubHref, cityHubs } from "@/content/city-hubs";
+import { ppcCities, ppcCityHref } from "@/content/ppc-cities";
 import { blogUpdated, getPosts } from "@/lib/blog";
 
 /**
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((h) => !services.some((s) => s.slug === h.slug))
       .map((h) => ({ url: url(`/${h.slug}/`), lastModified: "2026-10-29", changeFrequency: "monthly" as const, priority: 0.8 })),
     ...cityHubs.map((h) => ({ url: url(cityHubHref(h.slug)), lastModified: h.updated, changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...ppcCities.map((c) => ({ url: url(ppcCityHref(c.slug)), lastModified: c.updated, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...locations.map((l) => ({ url: url(locationHref(l)), lastModified: l.updated, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: url("/case-study/"), lastModified: STORIES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     ...getStories().map((s) => ({ url: url(s.href), lastModified: STORIES_UPDATED, changeFrequency: "monthly" as const, priority: 0.8 })),

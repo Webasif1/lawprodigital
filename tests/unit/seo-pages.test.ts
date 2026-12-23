@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cityHubHref, cityHubs, hubForLocation } from "@/content/city-hubs";
 import { getLocation, locationHref, locations, practiceHubs } from "@/content/locations";
+import { ppcCities, ppcCityHref } from "@/content/ppc-cities";
 import { services } from "@/content/services";
 import { getPosts } from "@/lib/blog";
 import { getStories } from "@/lib/stories";
@@ -22,6 +23,7 @@ function knownPaths() {
     ...Object.values(practiceHubs).map((h) => `/${h.slug}/`),
     ...locations.map(locationHref),
     ...cityHubs.map((h) => cityHubHref(h.slug)),
+    ...ppcCities.map((c) => ppcCityHref(c.slug)),
     ...getPosts().map((p) => p.href),
     ...getStories().map((s) => s.href),
   ]);
@@ -62,6 +64,47 @@ describe("city hubs", () => {
   it("give every Houston practice page a way back up to the Houston hub", () => {
     expect(hubForLocation("immigration", "sugar-land-tx")?.slug).toBe("houston-tx");
     expect(hubForLocation("bankruptcy", "houston-tx")?.slug).toBe("houston-tx");
+  });
+});
+
+describe("PPC city pages", () => {
+  it("have unique slugs and primary keywords that no hub or practice-city page uses", () => {
+    expect(new Set(ppcCities.map((c) => c.slug)).size).toBe(ppcCities.length);
+    const others = new Set([...cityHubs.map((h) => h.primaryKeyword), ...locations.map((l) => l.primaryKeyword)]);
+    for (const c of ppcCities) expect(others.has(c.primaryKeyword), c.slug).toBe(false);
+    expect(new Set(ppcCities.map((c) => c.primaryKeyword)).size).toBe(ppcCities.length);
+  });
+
+  it("have search-sized titles and descriptions, an answer and an FAQ", () => {
+    for (const c of ppcCities) {
+      expect(c.metaTitle.length, c.slug).toBeLessThanOrEqual(60);
+      expect(c.metaDescription.length, c.slug).toBeGreaterThanOrEqual(120);
+      expect(c.metaDescription.length, c.slug).toBeLessThanOrEqual(170);
+      expect(c.answer.split(/\s+/).length, c.slug).toBeGreaterThanOrEqual(30);
+      expect(c.faq.length, c.slug).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("link only to practice pages, PPC pages and guides that exist", () => {
+    const posts = new Set(getPosts().map((p) => p.slug));
+    for (const c of ppcCities) {
+      for (const [practice, slugs] of Object.entries(c.practicePages ?? {})) {
+        for (const slug of slugs) expect(getLocation(practice as keyof typeof practiceHubs, slug), `${c.slug} → ${practice}/${slug}`).toBeDefined();
+      }
+      for (const r of c.related) expect(ppcCities.some((x) => x.slug === r), `${c.slug} → ${r}`).toBe(true);
+      for (const g of c.guides) expect(posts.has(g), `${c.slug} → guide ${g}`).toBe(true);
+    }
+  });
+});
+
+describe("service pages", () => {
+  it("have unique slugs and search-sized titles and descriptions", () => {
+    expect(new Set(services.map((s) => s.slug)).size).toBe(services.length);
+    for (const s of services.filter((x) => ["law-firm-advertising-agency", "google-ads-for-immigration-lawyers", "ppc-for-personal-injury-lawyers", "local-services-ads-management", "law-firm-ppc-agency"].includes(x.slug))) {
+      expect(s.metaTitle.length, s.slug).toBeLessThanOrEqual(60);
+      expect(s.metaDescription.length, s.slug).toBeGreaterThanOrEqual(120);
+      expect(s.metaDescription.length, s.slug).toBeLessThanOrEqual(170);
+    }
   });
 });
 

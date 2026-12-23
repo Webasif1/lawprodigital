@@ -31,6 +31,8 @@ export type Service = {
   closing?: { heading: string; text: string };
   /** Story numbers from the case study library (src/content/source/case-studies.md). */
   relatedStories: number[];
+  /** Set false to leave a narrow page out of the chatbot's service list (its prompt has a size budget). */
+  inChat?: boolean;
 };
 
 export const services: Service[] = [
@@ -152,13 +154,13 @@ export const services: Service[] = [
   {
     slug: "law-firm-ppc-agency",
     navLabel: "Law Firm PPC",
-    metaTitle: "Law Firm PPC Agency | Expert Google Ads for Lawyers & Attorneys",
+    metaTitle: "Law Firm PPC Agency: Google Ads for Lawyers",
     metaDescription:
-      "Partner with a top law firm PPC agency. We help lawyers and attorneys win more cases with targeted Google Ads, high-converting landing pages, and proven PPC strategies.",
+      "Law firm PPC agency for Google Search, call and Local Services Ads, judged by signed clients. One immigration firm got 15,788 clicks at $0.22 from one ad.",
     eyebrow: "Law Firm PPC",
-    headline: { lead: "Get more clients with a results-driven", emphasis: "PPC agency", tail: "for lawyers & law firms" },
+    headline: { lead: "Google Ads that bring", emphasis: "signed clients", tail: "to law firms" },
     intro:
-      "Win more high-value cases with precision PPC for lawyers. Law Pro Digital’s experts run strategic Google Ads that turn clicks into real clients.",
+      "Law Pro Digital is a law firm PPC agency. We run Google Search, call and Local Services Ads for immigration, injury and bankruptcy firms, and judge every campaign by cost per signed client. For one multi-office immigration firm, one search ad brought 15,788 clicks at $0.22 each.",
     summary: "Capture ready-to-hire clients with smart ad campaigns.",
     sections: [
       {
@@ -170,6 +172,16 @@ export const services: Service[] = [
           "Stop wasting your ad budget and start generating high-value cases with a trusted law firm PPC agency. We specialize in transforming every advertising dollar into qualified leads, predictable case flow, and measurable ROI.",
           "Generic digital marketing won’t grow your law practice effectively. You need a specialized law firm PPC agency that truly understands the legal industry — including compliance requirements, tough competition, and what motivates legal clients to take action.",
           "At Law Pro Digital, we’re more than just a PPC company for law firms. We’re your strategic marketing partner, dedicated to maximizing every click, call, and case.",
+        ],
+      },
+      {
+        kind: "prose",
+        id: "results",
+        eyebrow: "What it produced",
+        heading: "What our PPC did for one immigration firm",
+        paragraphs: [
+          "For a multi-office US immigration firm, one search ad brought 15,788 clicks at $0.22 each, the best call ad reached a 12.2% click-through rate, and search leads cost $17 to $164, depending on city and service.",
+          "Google Local Services Ads added 24 leads for $699, about $29 each. Run together with Meta ads and fast intake, the firm grew from 79 to an average of 115 signed clients a month.",
         ],
       },
       {
@@ -230,8 +242,10 @@ export const services: Service[] = [
           { q: "Do Google Ads work for law firms?", a: "Yes, for people ready to hire right now, if every call is tracked and the budget follows signed cases instead of clicks. Google Local Services Ads also work well: for one bankruptcy firm, $1,855 produced 14 qualified leads at $132 each." },
           { q: "What makes your law firm PPC agency different?", a: "We specialize solely in law firm PPC services with deep legal industry knowledge and tested strategies built for attorneys’ needs." },
           { q: "Do you manage all types of lawyer PPC advertising?", a: "Yes! From Google Search Ads to Facebook and YouTube campaigns, we handle all major platforms for lawyers." },
-          { q: "How quickly can I see results?", a: "Most firms see increased leads within days or weeks of campaign launch — PPC is fast!" },
-          { q: "Is my ad spend transparent?", a: "Absolutely. You always see where every dollar goes with detailed reporting." },
+          { q: "How quickly can I see results?", a: "Ads can bring calls in the first week. Knowing which campaigns sign clients takes a month or two of tracked data, and that's when we start moving budget." },
+          { q: "How much does PPC cost for a law firm?", a: "Our Client Generator plan is $1,500 a month plus ad spend. For one immigration firm, search leads cost $17 to $164 and Local Services Ads leads about $29." },
+          { q: "Local Services Ads or Google Search Ads?", a: "For local practices, start with Local Services Ads: you pay per lead and show above the regular ads. Add search ads for more volume or specific case types." },
+          { q: "Is my ad spend transparent?", a: "Yes. The ad accounts are in your firm's name, and the monthly scorecard shows spend, leads and signed clients by campaign." },
         ],
       },
     ],
@@ -333,6 +347,359 @@ export const services: Service[] = [
       text: "Get a free AI lead audit: a short video review of your ads, pages and after-hours follow-up, with the first changes we’d make.",
     },
     relatedStories: [2, 3, 4],
+  },
+  {
+    slug: "law-firm-advertising-agency",
+    inChat: false,
+    navLabel: "Paid Media",
+    metaTitle: "Law Firm Advertising Agency: Paid Media for Lawyers",
+    metaDescription:
+      "Law firm advertising agency for Google, Local Services, Meta and YouTube ads. One media plan, with budget moved each month to what signs clients. Free audit.",
+    eyebrow: "Paid media for law firms",
+    headline: { lead: "Ad spend that turns into", emphasis: "signed cases", tail: "" },
+    intro:
+      "Law Pro Digital is a law firm advertising agency. We plan, buy and manage paid media for immigration, injury and bankruptcy firms: Google Search and Local Services Ads, Facebook and Instagram, YouTube and retargeting. Every month, budget moves to the channels with the lowest cost per signed client.",
+    summary: "One media plan across Google, Meta and YouTube, judged on signed clients.",
+    sections: [
+      {
+        kind: "prose",
+        id: "results",
+        eyebrow: "What it produced",
+        heading: "From 79 to 115 signed clients a month",
+        paragraphs: [
+          "For a multi-office US immigration firm, we ran Meta ads, Google Search Ads and Google Local Services Ads as one plan. Signed clients grew from 79 to an average of 115 a month.",
+          "Each channel did a different job. Meta ads opened conversations at $4.36 each. Search ads caught people looking today, with the lowest cost per lead at $17. Local Services Ads cost about $29 a lead and showed at the top of Google 99.47% of the time.",
+        ],
+      },
+      {
+        kind: "features",
+        id: "channels",
+        eyebrow: "Media we buy",
+        heading: "Where your ads run",
+        intro: "We pick channels by where your clients are and what each one costs per signed case.",
+        items: [
+          { title: "Google Search Ads", text: "Ads for people searching for a lawyer right now, one campaign per service." },
+          { title: "Google Local Services Ads", text: "Pay-per-lead listings with the Google Screened badge, above the regular ads." },
+          { title: "Facebook and Instagram (Meta)", text: "Messaging-first ads that open a Messenger or WhatsApp conversation." },
+          { title: "YouTube video ads", text: "Attorney-led videos for people still deciding which firm to call." },
+          { title: "Retargeting", text: "Ads that bring back visitors who read your page but didn't call." },
+          { title: "Microsoft (Bing) Ads", text: "Cheaper search clicks from the same search campaigns, where volume allows." },
+        ],
+      },
+      {
+        kind: "prose",
+        id: "media-plan",
+        eyebrow: "Media buying",
+        heading: "How we decide where the money goes",
+        paragraphs: [
+          "People who need a lawyer today search on Google, so Search and Local Services Ads come first. People who are still deciding scroll Facebook, Instagram and YouTube, so video and messaging ads keep your firm in front of them. Retargeting catches the ones who visited and left.",
+          "The budget follows signed clients, not cheap leads. In one firm, the office with the most expensive ad conversations ($10.44 each) had the lowest ad spend per signed client ($56), while cheaper conversations elsewhere cost $264 per client.",
+        ],
+      },
+      {
+        kind: "process",
+        id: "process",
+        eyebrow: "How we work",
+        heading: "From audit to a monthly media plan",
+        steps: [
+          { title: "Free ad audit", text: "We review your current ads, landing pages and what happens when a lead calls or messages after hours." },
+          { title: "Tracking first", text: "Calls, forms and chats are tagged by channel, office and service before any budget goes up." },
+          { title: "Media plan", text: "A budget split by channel and service, with small tests before anything scales." },
+          { title: "Weekly management", text: "Bids, negative keywords, audiences and ad creative, checked every week." },
+          { title: "Monthly scorecard", text: "Spend, leads and signed clients by channel, and where the budget moves next." },
+        ],
+      },
+      {
+        kind: "tags",
+        id: "practices",
+        eyebrow: "Law firms we help",
+        heading: "Practice areas we advertise for",
+        items: ["Immigration", "Personal injury", "Bankruptcy", "Family law", "Criminal defense"],
+        closing: "Most of our ad work is for immigration, injury and bankruptcy firms.",
+      },
+      {
+        kind: "faq",
+        id: "faq",
+        heading: "Frequently asked questions",
+        items: [
+          {
+            q: "What does a law firm advertising agency do?",
+            a: "It plans where your ad budget goes, builds and runs the campaigns, tracks every call and form, and reports what each channel produced. We report on signed clients, not clicks or impressions.",
+          },
+          {
+            q: "Which ads work best for law firms?",
+            a: "It depends on the practice area. People who need a lawyer today use Google, so Search and Local Services Ads usually come first. Meta and YouTube work for people who are still deciding. For one immigration firm, Meta conversations cost $4.36 and Local Services Ads leads cost about $29.",
+          },
+          {
+            q: "Should a law firm run Google Ads or Facebook ads?",
+            a: "Usually both, for different people. Google reaches people searching now; Facebook and Instagram reach people before they search. We start with small tests on each and move budget to the one with the lowest cost per signed client.",
+          },
+          {
+            q: "How much should a law firm spend on advertising?",
+            a: "Enough for each campaign to learn, and no more than your intake can answer. Our Client Generator plan is $1,500 a month plus ad spend, and we set the ad budget per channel after the audit.",
+          },
+          {
+            q: "Do your ads follow bar advertising rules?",
+            a: "We keep every ad factual, add the disclaimers your state requires and never promise case outcomes. Your firm approves each ad before it runs.",
+          },
+        ],
+      },
+    ],
+    closing: {
+      heading: "See where your ad budget is going",
+      text: "Get a free AI lead audit: a short video review of your ads, landing pages and after-hours follow-up, with the first changes we'd make.",
+    },
+    relatedStories: [18, 2, 3],
+  },
+  {
+    slug: "google-ads-for-immigration-lawyers",
+    inChat: false,
+    navLabel: "Immigration Google Ads",
+    metaTitle: "Google Ads for Immigration Lawyers: Search and LSA",
+    metaDescription:
+      "Google Ads for immigration lawyers: a search campaign per service, call ads and Local Services Ads, judged by signed clients. One ad got clicks at $0.22.",
+    eyebrow: "Google Ads for immigration lawyers",
+    headline: { lead: "Immigration clients from", emphasis: "Google Ads", tail: "that sign" },
+    intro:
+      "We run Google Ads for immigration lawyers: a Search campaign for each service, call ads and Google Local Services Ads with the Google Screened badge. For one multi-office firm, one search ad brought 15,788 clicks at $0.22 each, and Local Services Ads leads cost about $29.",
+    summary: "Search, call and Local Services Ads for immigration firms.",
+    sections: [
+      {
+        kind: "prose",
+        id: "results",
+        eyebrow: "What it produced",
+        heading: "What Google Ads did for one immigration firm",
+        paragraphs: [
+          "For a multi-office US immigration firm, one search ad brought 15,788 clicks at $0.22 each, the best call ad reached a 12.2% click-through rate, and the lowest cost per lead was $17, in Atlanta. Search leads ranged from $17 to $164, depending on city and service.",
+          "Local Services Ads for green card, asylum and deportation cases produced 24 leads for $699, about $29 each, and showed at the top of Google 99.47% of the time.",
+        ],
+      },
+      {
+        kind: "features",
+        id: "services",
+        eyebrow: "What we run",
+        heading: "What's included",
+        items: [
+          { title: "A campaign per service", text: "Green cards, asylum, naturalization and removal defense each get their own ads and budget." },
+          { title: "A landing page per service", text: "One clear action per page, so the ad and the page answer the same question." },
+          { title: "Local Services Ads", text: "Google Screened setup, job types, service areas and lead disputes." },
+          { title: "Call ads and call tracking", text: "Every call is recorded by campaign, so you see which ads bring real cases." },
+          { title: "Negative keywords", text: "A growing list that blocks job seekers, free-form searches and do-it-yourself filers." },
+          { title: "Spanish and other languages", text: "Ads and landing pages in the language your clients search in." },
+        ],
+      },
+      {
+        kind: "prose",
+        id: "honest",
+        eyebrow: "When Google isn't the answer",
+        heading: "Google Ads need a page and budget that can learn",
+        paragraphs: [
+          "In one firm's early tests, search clicks cost $3.45 and a Google lead campaign cost $21.40 per lead, while Meta conversations cost $4.36. We kept most of the budget on Meta and kept testing Google in small amounts.",
+          "That's why we start with a strong landing page, call tracking and a small test per service, then scale the campaigns that sign clients.",
+        ],
+      },
+      {
+        kind: "tags",
+        id: "campaigns",
+        eyebrow: "Campaign types",
+        heading: "Immigration services we advertise",
+        items: ["Green cards (I-485)", "Asylum", "Naturalization (N-400)", "Deportation and removal defense", "Family petitions", "EB-2 NIW", "K-1 fiancé visas"],
+      },
+      {
+        kind: "faq",
+        id: "faq",
+        heading: "Frequently asked questions",
+        items: [
+          {
+            q: "Are Google Ads worth it for immigration lawyers?",
+            a: "They can be, with a page per service and every call tracked. For one firm, search leads cost $17 to $164 and Local Services Ads leads about $29. Compare channels on cost per signed client, not cost per click.",
+          },
+          {
+            q: "Should immigration lawyers use Local Services Ads?",
+            a: "Yes, if you can pass Google Screened checks. You pay per lead, not per click, and your firm shows above the regular ads. One immigration firm paid about $29 per lead.",
+          },
+          {
+            q: "Do you run Google Ads in Spanish?",
+            a: "Yes. We build Spanish ads and landing pages, and route those leads to someone who speaks Spanish.",
+          },
+          {
+            q: "How much does it cost?",
+            a: "Our Client Generator plan is $1,500 a month plus ad spend. We set the ad budget per service after a free audit.",
+          },
+        ],
+      },
+    ],
+    closing: {
+      heading: "See what your Google Ads could be doing",
+      text: "Get a free AI lead audit: a short video review of your Google Ads, landing pages and call handling, with the first changes we'd make.",
+    },
+    relatedStories: [18, 16, 10],
+  },
+  {
+    slug: "ppc-for-personal-injury-lawyers",
+    inChat: false,
+    navLabel: "Injury Lawyer PPC",
+    metaTitle: "PPC for Personal Injury Lawyers: Google and Meta Ads",
+    metaDescription:
+      "PPC for personal injury lawyers: Google Search, call and Local Services Ads, plus Meta retargeting, tracked from click to signed case. Get a free ad audit.",
+    eyebrow: "PPC for personal injury lawyers",
+    headline: { lead: "More injury cases from", emphasis: "every ad dollar", tail: "" },
+    intro:
+      "We run PPC for personal injury lawyers: Google Search and call ads for people who just had an accident, Local Services Ads for a verified spot at the top of Google, and Meta ads that bring back visitors who didn't call. Every campaign is tracked to signed cases, not clicks.",
+    summary: "Google, Local Services and Meta ads for injury firms.",
+    sections: [
+      {
+        kind: "prose",
+        id: "why",
+        eyebrow: "Why injury PPC is different",
+        heading: "Expensive clicks need fast intake",
+        paragraphs: [
+          "Personal injury clicks are some of the most expensive in legal advertising, and injured people often call several firms in the same hour. A campaign can look fine on cost per click and still lose cases to the firm that answers first.",
+          "So we build injury campaigns around the call: call ads, call tracking by campaign, and AI intake that replies in seconds, day or night.",
+        ],
+      },
+      {
+        kind: "features",
+        id: "services",
+        eyebrow: "What we run",
+        heading: "What's included",
+        items: [
+          { title: "Search ads by case type", text: "Car, truck, motorcycle and slip-and-fall cases each get their own ads and budget." },
+          { title: "Call ads", text: "Ads that ring your intake line from the search results." },
+          { title: "Local Services Ads", text: "Google Screened setup and lead disputes for wrong-fit calls." },
+          { title: "Meta retargeting", text: "Facebook and Instagram ads for people who visited but didn't call." },
+          { title: "Negative keywords", text: "Blocks searches for jobs, free forms and cases you don't take." },
+          { title: "Spanish campaigns", text: "Ads, landing pages and intake in Spanish." },
+        ],
+      },
+      {
+        kind: "prose",
+        id: "budget",
+        eyebrow: "Where to start",
+        heading: "Start where intent is highest",
+        paragraphs: [
+          "We start with Local Services Ads and tightly matched search keywords for the case types you want most, in the areas you serve. Broader keywords and Meta come later, once calls are tracked and intake is fast.",
+          "Every month you see spend, calls, qualified cases and signed cases by campaign, and where the budget moves next.",
+        ],
+      },
+      {
+        kind: "process",
+        id: "process",
+        eyebrow: "How we work",
+        heading: "From audit to scale",
+        steps: [
+          { title: "Free ad audit", text: "We review your ads, landing pages and how fast your firm answers a new call." },
+          { title: "Tracking first", text: "Calls and forms are tagged by campaign and case type before budget goes up." },
+          { title: "Launch small", text: "Local Services Ads and exact search terms for your top case types." },
+          { title: "Scale what signs", text: "Budget moves to the campaigns with the lowest cost per signed case." },
+        ],
+      },
+      {
+        kind: "faq",
+        id: "faq",
+        heading: "Frequently asked questions",
+        items: [
+          {
+            q: "Does PPC work for personal injury lawyers?",
+            a: "It can, if calls are answered fast and every campaign is judged by signed cases. Injury clicks are expensive, so we start with Local Services Ads and the case types you want most.",
+          },
+          {
+            q: "Google Ads or Local Services Ads for injury firms?",
+            a: "Most injury firms should run both. Local Services Ads charge per lead and sit at the top of Google; search and call ads let you choose case types and keywords.",
+          },
+          {
+            q: "Do Facebook ads work for personal injury lawyers?",
+            a: "Mostly for retargeting and brand videos. People rarely plan an injury case, so we use Meta to bring back visitors and keep your attorney familiar.",
+          },
+          {
+            q: "How much does PPC cost for a personal injury firm?",
+            a: "Our Client Generator plan is $1,500 a month plus ad spend. We set the ad budget by case type and city after a free audit.",
+          },
+        ],
+      },
+    ],
+    closing: {
+      heading: "See what your injury ads are missing",
+      text: "Get a free AI lead audit: a short video review of your ads, landing pages and call handling, with the first changes we'd make.",
+    },
+    relatedStories: [18, 3, 16],
+  },
+  {
+    slug: "local-services-ads-management",
+    inChat: false,
+    navLabel: "Local Services Ads",
+    metaTitle: "Local Services Ads Management for Law Firms",
+    metaDescription:
+      "Google Local Services Ads management for law firms: Google Screened setup, budgets, lead disputes and call tracking. One immigration firm paid about $29 a lead.",
+    eyebrow: "Local Services Ads management",
+    headline: { lead: "Calls from the", emphasis: "top of Google", tail: "" },
+    intro:
+      "Law Pro Digital provides Local Services Ads management for law firms: Google Screened verification, service areas, job types, budgets, lead disputes and call tracking. A bankruptcy firm turned $1,855 into 14 leads at about $132 each, and an immigration firm paid about $29 a lead.",
+    summary: "Google Screened setup, budgets and lead disputes.",
+    sections: [
+      {
+        kind: "prose",
+        id: "results",
+        eyebrow: "What it produced",
+        heading: "Leads from the first month",
+        paragraphs: [
+          "For a Maryland bankruptcy firm, Local Services Ads turned $1,855 into 14 charged leads in the first month, about $132 each, for Chapter 7 cases worth $1,750 to $4,500.",
+          "For a multi-office immigration firm, Local Services Ads for green card, asylum and deportation cases brought 24 leads for $699, about $29 each, and showed at the top of Google 99.47% of the time.",
+        ],
+      },
+      {
+        kind: "features",
+        id: "services",
+        eyebrow: "What we manage",
+        heading: "What's included",
+        items: [
+          { title: "Google Screened setup", text: "We prepare the profile, licenses and documents Google asks for." },
+          { title: "Job types and service areas", text: "Only the cases and areas you want, so you don't pay for the wrong calls." },
+          { title: "Budget and bidding", text: "Weekly budget checks so the ads run all month." },
+          { title: "Lead disputes", text: "We flag wrong-fit leads and send them to Google for credit." },
+          { title: "Reviews", text: "A simple process to ask happy clients for reviews, which helps your ranking." },
+          { title: "Call tracking", text: "Every lead logged and matched to signed clients in your monthly scorecard." },
+        ],
+      },
+      {
+        kind: "prose",
+        id: "vs-search",
+        eyebrow: "Local Services Ads vs search ads",
+        heading: "Pay per lead, not per click",
+        paragraphs: [
+          "Search ads charge for every click, even when no one calls. Local Services Ads charge only for leads, show above the regular ads and carry the Google Screened badge.",
+          "For local practices, we usually start with Local Services Ads and add search ads where you need more volume or specific case types.",
+        ],
+      },
+      {
+        kind: "faq",
+        id: "faq",
+        heading: "Frequently asked questions",
+        items: [
+          {
+            q: "How much do Local Services Ads cost for lawyers?",
+            a: "You pay per lead, and the price depends on your city and practice area. In our accounts, leads cost about $29 for an immigration firm and about $132 for a bankruptcy firm.",
+          },
+          {
+            q: "How long does Google Screened verification take?",
+            a: "Usually a few weeks, depending on how fast licenses and background checks are cleared. We prepare everything Google asks for so it doesn't stall.",
+          },
+          {
+            q: "Can you dispute bad leads?",
+            a: "Yes. We review leads every week and dispute the ones that don't fit, such as spam or cases you don't take.",
+          },
+          {
+            q: "What does management cost?",
+            a: "Local Services Ads are part of our Client Generator plan, $1,500 a month plus ad spend.",
+          },
+        ],
+      },
+    ],
+    closing: {
+      heading: "Is your firm at the top of Google?",
+      text: "Get a free AI lead audit: a short video showing how your firm appears in Local Services Ads and on Google Maps, with the first fixes we'd make.",
+    },
+    relatedStories: [17, 18],
   },
   {
     slug: "ai-search-optimization-for-lawyers",

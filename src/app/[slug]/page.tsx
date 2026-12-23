@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { type PlaceLink, ServicePage } from "@/components/service/ServicePage";
 import { cityHubHref, cityHubs } from "@/content/city-hubs";
 import { locationHref, locations } from "@/content/locations";
+import { ppcCities, ppcCityHref } from "@/content/ppc-cities";
 import { plainText, postsLinkingTo } from "@/lib/blog";
 import { getService, services } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
@@ -33,6 +34,16 @@ export default async function SlugPage({ params }: PageProps<"/[slug]">) {
   return <ServicePage service={service} places={placesFor(slug)} guides={guides} />;
 }
 
+/** The paid media pages, linked to each other so each one is a click away from the rest. */
+const PAID_PAGES = [
+  { label: "Law firm advertising agency", href: "/law-firm-advertising-agency/" },
+  { label: "Law firm PPC agency", href: "/law-firm-ppc-agency/" },
+  { label: "Facebook and Instagram ads for law firms", href: "/facebook-instagram-ads-for-law-firms/" },
+  { label: "Local Services Ads management", href: "/local-services-ads-management/" },
+  { label: "Google Ads for immigration lawyers", href: "/google-ads-for-immigration-lawyers/" },
+  { label: "PPC for personal injury lawyers", href: "/ppc-for-personal-injury-lawyers/" },
+];
+
 /** City pages that hang off a service page, so each one is a click away from its parent. */
 function placesFor(slug: string) {
   if (slug === "law-firm-seo")
@@ -40,6 +51,20 @@ function placesFor(slug: string) {
       heading: "Law firm SEO by city and state",
       intro: "Local pages for the markets we serve, each linking to its immigration, injury and bankruptcy pages.",
       links: cityHubs.map((h) => ({ label: h.kind === "state" ? `Law firm marketing in ${h.name}` : `Law firm SEO in ${h.name}, ${h.stateCode}`, href: cityHubHref(h.slug) })),
+    };
+  if (slug === "law-firm-ppc-agency")
+    return {
+      heading: "Law firm PPC by city and practice area",
+      links: [
+        ...ppcCities.map((c) => ({ label: `PPC for lawyers in ${c.name}, ${c.stateCode}`, href: ppcCityHref(c.slug) })),
+        ...PAID_PAGES.filter((p) => p.href !== "/law-firm-ppc-agency/"),
+      ],
+    };
+  if (PAID_PAGES.some((p) => p.href === `/${slug}/`))
+    return {
+      eyebrow: "Paid media",
+      heading: "More paid media for law firms",
+      links: PAID_PAGES.filter((p) => p.href !== `/${slug}/`),
     };
   if (slug === "bankruptcy-law-firm-marketing")
     return {
