@@ -18,7 +18,7 @@ export type PlaceLink = { label: string; href: string };
 type ServicePageProps = {
   service: Service;
   /** City pages under this service (e.g. city hubs for /law-firm-seo/, bankruptcy city pages for /bankruptcy-law-firm-marketing/). */
-  places?: { heading: string; intro?: string; links: PlaceLink[] };
+  places?: { eyebrow?: string; heading: string; intro?: string; links: PlaceLink[] };
   /** Blog posts that link to this page. */
   guides?: PlaceLink[];
 };
@@ -90,7 +90,7 @@ export function ServicePage({ service, places, guides = [] }: ServicePageProps) 
       {places && places.links.length > 0 && (
         <section aria-labelledby="places-heading" className="border-t border-line bg-wash">
           <div className="container-x section-y">
-            <SectionHeading eyebrow="Locations" title={<span id="places-heading">{places.heading}</span>} intro={places.intro} />
+            <SectionHeading eyebrow={places.eyebrow ?? "Locations"} title={<span id="places-heading">{places.heading}</span>} intro={places.intro} />
             <ul className="mt-10 flex flex-wrap gap-3">
               {places.links.map((l) => (
                 <li key={l.href}>
